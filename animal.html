@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paws & Hearts - Animal Welfare Organization</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #667eea;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-gray-800">
+                        🐾 Paws & Hearts
+                    </div>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2">Home</a>
+                        <a href="#about" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2">About</a>
+                        <a href="#animals" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2">Animals</a>
+                        <a href="#volunteer" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2">Volunteer</a>
+                        <a href="#contact" class="nav-link text-gray-700 hover:text-blue-600 px-3 py-2">Contact</a>
+                    </div>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-gray-700">
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <a href="#home" class="block px-3 py-2 text-gray-700">Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-700">About</a>
+                <a href="#animals" class="block px-3 py-2 text-gray-700">Animals</a>
+                <a href="#volunteer" class="block px-3 py-2 text-gray-700">Volunteer</a>
+                <a href="#contact" class="block px-3 py-2 text-gray-700">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-gradient text-white pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 fade-in">
+                    Every Animal Deserves Love
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto fade-in">
+                    Join us in our mission to rescue, rehabilitate, and rehome animals in need. Together, we can make a difference in their lives.
+                </p>
+                <div class="space-x-4 fade-in">
+                    <button onclick="scrollToSection('animals')" class="bg-white text-purple-600 px-8 py-3 rounded-full font-semibold hover:bg-gray-100 transition duration-300">
+                        Adopt Now
+                    </button>
+                    <button onclick="scrollToSection('volunteer')" class="border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-purple-600 transition duration-300">
+                        Volunteer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="bg-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
+                <div class="fade-in">
+                    <div class="stats-counter" data-target="1247">0</div>
+                    <p class="text-gray-600 font-medium">Animals Rescued</p>
+                </div>
+                <div class="fade-in">
+                    <div class="stats-counter" data-target="892">0</div>
+                    <p class="text-gray-600 font-medium">Successful Adoptions</p>
+                </div>
+                <div class="fade-in">
+                    <div class="stats-counter" data-target="156">0</div>
+                    <p class="text-gray-600 font-medium">Active Volunteers</p>
+                </div>
+                <div class="fade-in">
+                    <div class="stats-counter" data-target="8">0</div>
+                    <p class="text-gray-600 font-medium">Years of Service</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="bg-gray-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Our Mission</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    We are dedicated to providing shelter, medical care, and loving homes for abandoned and abused animals while promoting responsible pet ownership in our community.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-lg shadow-lg card-hover fade-in">
+                    <div class="text-4xl mb-4">🏥</div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Medical Care</h3>
+                    <p class="text-gray-600">We provide comprehensive veterinary care, including vaccinations, spaying/neutering, and emergency treatment for all animals in our care.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-lg card-hover fade-in">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Safe Shelter</h3>
+                    <p class="text-gray-600">Our modern facilities provide a safe, clean, and comfortable environment where animals can recover and prepare for their forever homes.</p>
+                </div>
+                
+                <div class="bg-white p-8 rounded-lg shadow-lg card-hover fade-in">
+                    <div class="text-4xl mb-4">❤️</div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Loving Homes</h3>
+                    <p class="text-gray-600">We carefully match animals with loving families through our thorough adoption process, ensuring lifelong happiness for both pets and owners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animals Section -->
+    <section id="animals" class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Meet Our Animals</h2>
+                <p class="text-xl text-gray-600">These wonderful companions are looking for their forever homes</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Animal Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-64 bg-gradient-to-br from-orange-200 to-orange-300 flex items-center justify-center">
+                        <div class="text-8xl">🐕</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Max</h3>
+                        <p class="text-gray-600 mb-2">Golden Retriever • 3 years old</p>
+                        <p class="text-gray-700 mb-4">Friendly and energetic dog who loves playing fetch and swimming. Great with kids and other pets.</p>
+                        <button onclick="showAdoptionForm('Max')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            Adopt Max
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-64 bg-gradient-to-br from-gray-200 to-gray-300 flex items-center justify-center">
+                        <div class="text-8xl">🐱</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Luna</h3>
+                        <p class="text-gray-600 mb-2">Persian Cat • 2 years old</p>
+                        <p class="text-gray-700 mb-4">Gentle and affectionate cat who enjoys quiet companionship and sunny windowsills.</p>
+                        <button onclick="showAdoptionForm('Luna')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            Adopt Luna
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Animal Card 3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover fade-in">
+                    <div class="h-64 bg-gradient-to-br from-brown-200 to-brown-300 flex items-center justify-center">
+                        <div class="text-8xl">🐰</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2">Cocoa</h3>
+                        <p class="text-gray-600 mb-2">Holland Lop Rabbit • 1 year old</p>
+                        <p class="text-gray-700 mb-4">Sweet and playful rabbit who loves fresh vegetables and hopping around in safe spaces.</p>
+                        <button onclick="showAdoptionForm('Cocoa')" class="w-full bg-purple-600 text-white py-2 rounded-lg hover:bg-purple-700 transition duration-300">
+                            Adopt Cocoa
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Volunteer Section -->
+    <section id="volunteer" class="bg-gray-50 py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Get Involved</h2>
+                <p class="text-xl text-gray-600">There are many ways to help animals in need</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover fade-in">
+                    <div class="text-4xl mb-4">🤝</div>
+                    <h3 class="font-semibold mb-2">Volunteer</h3>
+                    <p class="text-gray-600 text-sm mb-4">Help with daily care, walking, and socialization</p>
+                    <button onclick="showVolunteerForm()" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition duration-300">
+                        Sign Up
+                    </button>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover fade-in">
+                    <div class="text-4xl mb-4">💝</div>
+                    <h3 class="font-semibold mb-2">Donate</h3>
+                    <p class="text-gray-600 text-sm mb-4">Support our mission with financial contributions</p>
+                    <button onclick="showDonationForm()" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition duration-300">
+                        Donate
+                    </button>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover fade-in">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="font-semibold mb-2">Foster</h3>
+                    <p class="text-gray-600 text-sm mb-4">Provide temporary homes for animals in need</p>
+                    <button onclick="showFosterForm()" class="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition duration-300">
+                        Foster
+                    </button>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg text-center card-hover fade-in">
+                    <div class="text-4xl mb-4">📢</div>
+                    <h3 class="font-semibold mb-2">Spread Awareness</h3>
+                    <p class="text-gray-600 text-sm mb-4">Share our mission on social media</p>
+                    <button onclick="shareOnSocial()" class="bg-pink-600 text-white px-4 py-2 rounded hover:bg-pink-700 transition duration-300">
+                        Share
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="bg-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Contact Us</h2>
+                <p class="text-xl text-gray-600">Get in touch with our team</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="fade-in">
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">📍</div>
+                            <div>
+                                <h3 class="font-semibold">Address</h3>
+                                <p class="text-gray-600">123 Animal Rescue Lane<br>Compassion City, CC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">📞</div>
+                            <div>
+                                <h3 class="font-semibold">Phone</h3>
+                                <p class="text-gray-600">(555) 123-PAWS</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">✉️</div>
+                            <div>
+                                <h3 class="font-semibold">Email</h3>
+                                <p class="text-gray-600">info@pawsandhearts.org</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <div class="text-2xl mr-4">🕒</div>
+                            <div>
+                                <h3 class="font-semibold">Hours</h3>
+                                <p class="text-gray-600">Mon-Fri: 9AM-6PM<br>Sat-Sun: 10AM-4PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="fade-in">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Name</label>
+                            <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">🐾 Paws & Hearts</h3>
+                    <p class="text-gray-300">Dedicated to rescuing and rehoming animals in need since 2016.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#about" class="hover:text-white">About Us</a></li>
+                        <li><a href="#animals" class="hover:text-white">Adopt</a></li>
+                        <li><a href="#volunteer" class="hover:text-white">Volunteer</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>Animal Rescue</li>
+                        <li>Veterinary Care</li>
+                        <li>Adoption Services</li>
+                        <li>Foster Program</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Follow Us</h4>
+                    <div class="flex space-x-4">
+                        <button onclick="shareOnSocial('facebook')" class="text-2xl hover:text-blue-400">📘</button>
+                        <button onclick="shareOnSocial('twitter')" class="text-2xl hover:text-blue-300">🐦</button>
+                        <button onclick="shareOnSocial('instagram')" class="text-2xl hover:text-pink-400">📷</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 Paws & Hearts Animal Welfare. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal for forms -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="modal-title" class="text-xl font-bold"></h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling for navigation
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Fade in animation on scroll
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Stats counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        counter.textContent = target;
+                        clearInterval(timer);
+                    } else {
+                        counter.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+        }
+
+        // Modal functions
+        function showModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+            document.getElementById('modal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.getElementById('modal').classList.remove('flex');
+        }
+
+        function showAdoptionForm(animalName) {
+            const content = `
+                <form onsubmit="submitAdoptionForm(event, '${animalName}')">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                            <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Why do you want to adopt ${animalName}?</label>
+                            <textarea rows="3" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-md hover:bg-purple-700 transition duration-300">
+                            Submit Application
+                        </button>
+                    </div>
+                </form>
+            `;
+            showModal(`Adopt ${animalName}`, content);
+        }
+
+        function showVolunteerForm() {
+            const content = `
+                <form onsubmit="submitVolunteerForm(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Available Days</label>
+                            <select required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-600">
+                                <option value="">Select availability</option>
+                                <option value="weekdays">Weekdays</option>
+                                <option value="weekends">Weekends</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Experience with animals</label>
+                            <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-600"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded-md hover:bg-blue-700 transition duration-300">
+                            Sign Up to Volunteer
+                        </button>
+                    </div>
+                </form>
+            `;
+            showModal('Volunteer Application', content);
+        }
+
+        function showDonationForm() {
+            const content = `
+                <div class="text-center">
+                    <p class="text-gray-600 mb-6">Your donation helps us provide food, medical care, and shelter for animals in need.</p>
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <button onclick="selectDonation(25)" class="donation-btn border-2 border-gray-300 py-3 rounded-md hover:border-green-600 hover:bg-green-50">$25</button>
+                        <button onclick="selectDonation(50)" class="donation-btn border-2 border-gray-300 py-3 rounded-md hover:border-green-600 hover:bg-green-50">$50</button>
+                        <button onclick="selectDonation(100)" class="donation-btn border-2 border-gray-300 py-3 rounded-md hover:border-green-600 hover:bg-green-50">$100</button>
+                        <button onclick="selectDonation(250)" class="donation-btn border-2 border-gray-300 py-3 rounded-md hover:border-green-600 hover:bg-green-50">$250</button>
+                    </div>
+                    <div class="mb-4">
+                        <input type="number" placeholder="Custom amount" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-600">
+                    </div>
+                    <button onclick="processDonation()" class="w-full bg-green-600 text-white py-3 rounded-md hover:bg-green-700 transition duration-300">
+                        Donate Now (Demo)
+                    </button>
+                    <p class="text-xs text-gray-500 mt-2">This is a demo form - no actual payment will be processed</p>
+                </div>
+            `;
+            showModal('Make a Donation', content);
+        }
+
+        function showFosterForm() {
+            const content = `
+                <form onsubmit="submitFosterForm(event)">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                            <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Type of animals you can foster</label>
+                            <select required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600">
+                                <option value="">Select type</option>
+                                <option value="dogs">Dogs</option>
+                                <option value="cats">Cats</option>
+                                <option value="small-animals">Small Animals</option>
+                                <option value="all">All Types</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Housing situation</label>
+                            <textarea rows="2" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-purple-600" placeholder="House/apartment, yard, other pets, etc."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-md hover:bg-purple-700 transition duration-300">
+                            Apply to Foster
+                        </button>
+                    </div>
+                </form>
+            `;
+            showModal('Foster Application', content);
+        }
+
+        function selectDonation(amount) {
+            document.querySelectorAll('.donation-btn').forEach(btn => {
+                btn.classList.remove('border-green-600', 'bg-green-50');
+                btn.classList.add('border-gray-300');
+            });
+            event.target.classList.add('border-green-600', 'bg-green-50');
+            event.target.classList.remove('border-gray-300');
+        }
+
+        function processDonation() {
+            alert('Thank you for your generous donation! This is a demo - no actual payment was processed.');
+            closeModal();
+        }
+
+        function shareOnSocial(platform) {
+            const message = "Check out Paws & Hearts Animal Welfare - helping animals find loving homes!";
+            if (platform === 'facebook') {
+                alert('Sharing on Facebook: ' + message);
+            } else if (platform === 'twitter') {
+                alert('Sharing on Twitter: ' + message);
+            } else if (platform === 'instagram') {
+                alert('Sharing on Instagram: ' + message);
+            } else {
+                alert('Share our mission: ' + message);
+            }
+        }
+
+        function submitAdoptionForm(event, animalName) {
+            event.preventDefault();
+            alert(`Thank you for your interest in adopting ${animalName}! We'll contact you within 24 hours to schedule a meet and greet.`);
+            closeModal();
+        }
+
+        function submitVolunteerForm(event) {
+            event.preventDefault();
+            alert('Thank you for volunteering! We\'ll send you information about our next orientation session.');
+            closeModal();
+        }
+
+        function submitFosterForm(event) {
+            event.preventDefault();
+            alert('Thank you for your interest in fostering! Our team will review your application and contact you soon.');
+            closeModal();
+        }
+
+        // Contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you within 24 hours.');
+            this.reset();
+        });
+
+        // Initialize animations on page load
+        window.addEventListener('load', function() {
+            handleScrollAnimation();
+            setTimeout(animateCounters, 500);
+        });
+
+        // Handle scroll events
+        window.addEventListener('scroll', handleScrollAnimation);
+
+        // Close modal when clicking outside
+        document.getElementById('modal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9741a50f076e0e0c',t:'MTc1NjAyNTg3NC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
